@@ -1,20 +1,32 @@
 # arkadia_truwer
 
-Rozszerzenie Chrome: asystent odgrywania scen dla oficjalnego klienta [arkadia.rpg.pl](https://arkadia.rpg.pl).
+Rozszerzenie do przeglądarki (Chrome i Firefox): asystent odgrywania scen dla oficjalnego klienta [arkadia.rpg.pl](https://arkadia.rpg.pl).
 
-## Instalacja
+## Instalacja (Chrome)
 
 1. Pobierz [arkadia_truwer.zip](https://isithunzi000.github.io/www-arkadia_truwer/arkadia_truwer.zip)
 2. Rozpakuj ZIP — powstanie folder `arkadia_truwer`
 3. Chrome: `chrome://extensions/` → włącz **Tryb deweloperski** → **Wczytaj rozpakowany** → wskaż folder `arkadia_truwer`
 
-## Aktualizacja
+## Aktualizacja (Chrome)
 
 Rozszerzenie samo sprawdza dostępność nowej wersji i wyświetla powiadomienie.
 
 1. Pobierz nowy [arkadia_truwer.zip](https://isithunzi000.github.io/www-arkadia_truwer/arkadia_truwer.zip)
 2. Rozpakuj do **tego samego folderu** `arkadia_truwer` (nadpisz pliki)
 3. Chrome: `chrome://extensions/` → kliknij **↺** na rozszerzeniu arkadia_truwer
+
+## Firefox
+
+1. Pobierz [arkadia_truwer.xpi](https://github.com/Isithunzi000/www-arkadia_truwer/releases/latest/download/arkadia_truwer.xpi) — zawsze najnowsza wersja
+2. Firefox: `about:addons` (Ctrl+Shift+A) → koło zębate ⚙ → **Zainstaluj dodatek z pliku…** → wskaż pobrany XPI
+3. Zatwierdź instalację — dodatek jest podpisany, działa bez trybu dewelopera
+
+Wymagania: **Firefox 128 lub nowszy**.
+
+### Aktualizacja (Firefox)
+
+Całkowicie automatyczna — co jakiś czas Firefox sprawdza `updates.json` na GitHub Pages i sam pobiera oraz instaluje nową wersję. Nic nie trzeba pobierać ani klikać; nową wersję widać na liście `about:addons`.
 
 ## Użycie
 
