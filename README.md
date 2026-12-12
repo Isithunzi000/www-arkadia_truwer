@@ -18,7 +18,7 @@ Rozszerzenie samo sprawdza dostępność nowej wersji i wyświetla powiadomienie
 
 ## Firefox
 
-1. Pobierz [arkadia_truwer.xpi](https://github.com/Isithunzi000/www-arkadia_truwer/releases/latest/download/arkadia_truwer.xpi) — zawsze najnowsza wersja
+1. Pobierz [arkadia_truwer.xpi](https://isithunzi000.github.io/www-arkadia_truwer/arkadia_truwer.xpi) — zawsze najnowsza wersja
 2. Firefox: `about:addons` (Ctrl+Shift+A) → koło zębate ⚙ → **Zainstaluj dodatek z pliku…** → wskaż pobrany XPI
 3. Zatwierdź instalację — dodatek jest podpisany, działa bez trybu dewelopera
 
