@@ -17,7 +17,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Wersja z najnowszego nazwanego zipa w releases/ — jedno zrodlo prawdy
+  # dla builda Pages i podpisu Firefox.
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          VERSION=$(node -e '
+            const fs = require("fs");
+            const v = f => { const m = f.match(/_(\d+)_(\d+)_(\d+)\.zip$/); return m && m.slice(1).map(Number); };
+            const zips = fs.readdirSync("releases").filter(f => v(f));
+            if (!zips.length) { console.error("BLAD: brak zipow z wersja w releases/"); process.exit(1); }
+            zips.sort((a, b) => { const pa = v(a), pb = v(b); for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pb[i] - pa[i]; return 0; });
+            console.log(v(zips[0]).join("."));
+          ')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  # Idempotentny podpis XPI (reuse z Pages, gdy wersja juz podpisana).
+  sign:
+    needs: meta
+    uses: Isithunzi000/arkadia-package-publish/.github/workflows/firefox-sign.yml@main
+    with:
+      pkg: arkadia_truwer
+      version: ${{ needs.meta.outputs.version }}
+      pages_base: https://isithunzi000.github.io/www-arkadia_truwer
+    secrets:
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+
   build:
+    needs: [meta, sign]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +59,13 @@ jobs:
         with:
           node-version: "24"
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-xpi
+          path: .
+
       - name: Build
-        run: node scripts/build.js
+        run: node scripts/build.js signed.xpi
 
       - uses: actions/upload-pages-artifact@v3
         with:

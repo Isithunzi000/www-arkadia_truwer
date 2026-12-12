@@ -1,4 +1,4 @@
-// arkadia_truwer v1.0.10 | 12-09-2026
+// arkadia_truwer v1.0.11 | 12-12-2026
 (function () {
   'use strict';
 
@@ -7,9 +7,15 @@
 
   if (typeof Input === 'undefined') return;
 
-  var EXT_VERSION  = '1.0.10';
-  var EXT_DATE     = '12-09-2026';
+  var EXT_VERSION  = '1.0.11';
+  var EXT_DATE     = '12-12-2026';
   var UPDATE_URL   = 'https://isithunzi000.github.io/www-arkadia_truwer/index.json';
+
+  // Firefox aktualizuje rozszerzenie natywnie z updates.json (gecko.update_url),
+  // wiec reczny checker (modal + pobieranie zipa) jest tam wylaczony.
+  function isFirefox() {
+    try { return /firefox/i.test(navigator.userAgent); } catch (e) { return false; }
+  }
 
   // =========================================================================
   // CONSTANTS
@@ -1981,6 +1987,7 @@
   };
 
   setTimeout(function () {
+    if (isFirefox()) return; // natywna aktualizacja FF z updates.json
     fetch(UPDATE_URL, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {

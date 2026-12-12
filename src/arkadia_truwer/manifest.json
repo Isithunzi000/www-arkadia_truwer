@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "arkadia_truwer",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Asystent odgrywania scen dla oficjalnego klienta arkadia.rpg.pl",
   "content_scripts": [
     {
@@ -18,5 +18,19 @@
   "host_permissions": [
     "https://arkadia.rpg.pl/*",
     "https://isithunzi000.github.io/*"
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "arkadia_truwer@isithunzi000",
+      "strict_min_version": "128.0",
+      "update_url": "https://isithunzi000.github.io/www-arkadia_truwer/updates.json",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": []
+      }
+    }
+  }
 }
+
