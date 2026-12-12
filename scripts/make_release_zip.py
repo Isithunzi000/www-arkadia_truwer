@@ -3,9 +3,12 @@
 
 Wejscie: katalog zrodlowy zawierajacy arkadia_truwer/{truwer.js,manifest.json}
 (zrodlo prawdy zyje w zipach w releases/; ten skrypt je odtwarza).
-Wyjscie: releases/arkadia_truwer_<wersja>.zip + releases/arkadia_truwer_<wersja>.xpi
-(XPI bajtowo identyczny z zipa — wejscie dla podpisu AMO i publisha
-na Pages pod Firefoksa). Wpisy sortowane, timestampy sztywne
+Wyjscie: releases/arkadia_truwer_<wersja>.zip (WYŁACZNIE zip — wejscie dla
+podpisu AMO). Nie wolno tu tworzyc .xpi: niepodpisany plik o tej nazwie
+jest odrzucany przez Firefoksa jako "uszkodzony dodatek" (incydent
+2026-12-12). Podpisany XPI z AMO do releases/ wstawia workflow
+(job sync-xpi po deployu na Pages), spojnosc pilnuje
+tests/release_xpi_signed.test.mjs. Wpisy sortowane, timestampy sztywne
 (1980-01-01), stale uprawnienia, STORED; podwojny build =
 identyczny SHA-256.
 
@@ -14,8 +17,9 @@ Uzycie:
 Przyklad (nowa wersja 1.0.9):
   mkdir src && cp -r arkadia_truwer src/   # po edycji truwer.js/manifest.json
   python3 scripts/make_release_zip.py src 1.0.9
-  -> releases/arkadia_truwer_1_0_9.zip; potem: git add releases/ && push
-     (workflow Pages zbuduje dist/ i index.json sam)
+  -> releases/arkadia_truwer_1_0_9.zip; potem: git add releases/*.zip && push
+     (workflow Pages zbuduje dist/, podpisze XPI i zsynchronizuje go
+     z powrotem do releases/ sam)
 """
 import hashlib
 import os
@@ -68,11 +72,8 @@ def main():
     os.makedirs(os.path.join(here, "releases"), exist_ok=True)
     base = os.path.join(here, "releases", PKG + "_" + version.replace(".", "_"))
     build(src_root, version, base + ".zip")
-    # XPI = te same bajty co zip (kopia), zeby Firefox i AMO dostaly
-    # identyczna zawartosc; determinizm zachowany.
-    import shutil
-    shutil.copyfile(base + ".zip", base + ".xpi")
-    print(hashlib.sha256(open(base + ".xpi", "rb").read()).hexdigest() + "  " + base + ".xpi")
+    # Uwaga: celowo BRAK kopii .xpi — patrz docstring. XPI = tylko
+    # podpisany artefakt z AMO, wstawiany przez job sync-xpi w workflow.
 
 
 if __name__ == "__main__":
